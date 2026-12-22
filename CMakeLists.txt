@@ -10,12 +10,14 @@ find_package(imgui CONFIG REQUIRED)
 find_package(FFMPEG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(implot CONFIG REQUIRED)
+find_package(OpenGL REQUIRED)
 
 add_executable(clippro
-    src/main.cpp
+    main.cpp
 )
 
 target_link_libraries(clippro PRIVATE
+    OpenGL::GL
     SDL3::SDL3
     imgui::imgui
     ${FFMPEG_LIBRARIES}
